@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>agro-rag</title>
+<link rel="icon" href="data:,">
+<style>
+:root { --tinta:#1d2a20; --suave:#5c6a5f; --linha:#d6ddd3; --fundo:#f4f6f1; --folha:#fff; --verde:#1f6b3a; --ouro:#fff4d1; }
+* { box-sizing:border-box; }
+body { margin:0; font:16px/1.55 system-ui,sans-serif; color:var(--tinta); background:var(--fundo); }
+main { display:grid; grid-template-columns:minmax(360px,1fr) minmax(0,1.15fr); height:100dvh; }
+.conversa { padding:28px; overflow:auto; }
+h1 { font-size:20px; margin:0 0 4px; }
+.sub, .meta { color:var(--suave); font-size:14px; margin:0; }
+form { display:flex; gap:8px; margin:20px 0 12px; }
+input { flex:1; min-width:0; font:inherit; padding:11px 12px; border:1px solid #87968a; border-radius:6px; background:var(--folha); }
+button { font:inherit; cursor:pointer; }
+form button { padding:0 18px; border:0; border-radius:6px; background:var(--verde); color:#fff; font-weight:600; }
+form button:disabled { opacity:.6; cursor:wait; }
+:focus-visible { outline:3px solid #7cb58f; outline-offset:2px; }
+.exemplos { display:flex; flex-wrap:wrap; gap:6px; }
+.exemplos button { font-size:14px; padding:5px 10px; background:none; border:1px solid var(--linha); border-radius:6px; color:var(--verde); text-align:left; }
+#resposta { margin-top:24px; }
+#resposta p { margin:0 0 10px; font-size:17px; }
+.citacao { font-size:13px; font-weight:600; padding:0 6px; margin-left:4px; border:1px solid var(--verde); border-radius:4px; background:none; color:var(--verde); }
+.citacao[aria-pressed=true] { background:var(--verde); color:#fff; }
+.aviso { background:var(--ouro); padding:9px 12px; border-radius:6px; margin:8px 0; font-size:15px; }
+details { margin-top:18px; border-top:1px solid var(--linha); padding-top:12px; }
+summary { cursor:pointer; }
+.fonte { display:block; width:100%; text-align:left; background:none; border:0; border-bottom:1px solid var(--linha); padding:9px 2px; color:inherit; font-size:14px; }
+.documento { display:flex; flex-direction:column; border-left:1px solid var(--linha); background:var(--folha); min-width:0; }
+.documento header { padding:14px 20px; border-bottom:1px solid var(--linha); font-size:14px; }
+.documento blockquote { margin:8px 0 0; max-height:130px; overflow:auto; white-space:pre-wrap; color:var(--suave); }
+iframe { flex:1; border:0; width:100%; min-height:420px; }
+a { color:var(--verde); }
+@media (max-width:860px) { main { display:block; height:auto; } .conversa { padding:20px 16px; } .documento { border-left:0; border-top:1px solid var(--linha); } iframe { height:75vh; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="conversa">
+    <h1>Assistente de soja</h1>
+    <p class="sub">Responde com publicações da Embrapa e mostra a página.</p>
+    <form id="form">
+      <input id="pergunta" aria-label="Sua pergunta" placeholder="Escreva sua dúvida sobre soja" minlength="5" maxlength="500" required autofocus>
+      <button id="enviar">Perguntar</button>
+    </form>
+    <div class="exemplos" id="exemplos"></div>
+    <div id="resposta" aria-live="polite"></div>
+    <p class="meta" style="margin-top:28px">Projeto independente, sem vínculo com a Embrapa. Não substitui um engenheiro-agrônomo. Não digite dados pessoais: a pergunta vai para um serviço externo.</p>
+  </section>
+  <aside class="documento">
+    <header id="cabecalho">A página citada aparece aqui.</header>
+    <iframe id="pdf" title="Página do documento citado" hidden></iframe>
+  </aside>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const cria = (tag, texto, classe) => { const e = document.createElement(tag); e.textContent = texto || ""; if (classe) e.className = classe; return e; };
+const exemplos = ["Qual a profundidade ideal de semeadura da soja?", "Quais são os sintomas da deficiência de potássio?", "Quais os teores de nitrogênio adequados na folha no Paraná?", "Quanto vai custar a saca de soja em março?"];
+for (const texto of exemplos) { const b = cria("button", texto); b.type = "button"; b.onclick = () => { $("pergunta").value = texto; $("form").requestSubmit(); }; $("exemplos").append(b); }
+
+function abrir(fonte, botao) {
+  document.querySelectorAll(".citacao").forEach(c => c.setAttribute("aria-pressed", c === botao));
+  const link = cria("a", "Ver no site da Embrapa"); link.href = fonte.pagina_oficial; link.target = "_blank"; link.rel = "noopener";
+  $("cabecalho").replaceChildren(cria("strong", `${fonte.titulo} (${fonte.ano}), p. ${fonte.pagina_impressa} `), link, cria("blockquote", fonte.texto));
+  const novo = $("pdf").cloneNode();  // recriar garante que o leitor vá para a página certa
+  novo.src = `/pdf/${fonte.documento_id}#page=${fonte.pagina}&navpanes=0`; novo.hidden = false; $("pdf").replaceWith(novo);
+}
+
+$("form").onsubmit = async evento => {
+  evento.preventDefault();
+  const area = $("resposta"); $("enviar").disabled = true;
+  area.replaceChildren(cria("p", "Procurando nas publicações…", "meta"));
+  try {
+    const r = await fetch("/perguntas", { method:"POST", headers:{ "Content-Type":"application/json" }, body:JSON.stringify({ pergunta:$("pergunta").value }) });
+    const d = await r.json();
+    if (!r.ok) throw new Error(typeof d.detail === "string" ? d.detail : "Pergunta inválida");
+    area.replaceChildren();
+    if (!d.encontrada) area.append(cria("p", d.recusa || "Não encontrei a resposta nos documentos. Tente perguntar de outro jeito."));
+    let primeira;
+    for (const frase of d.frases) {
+      const p = cria("p", frase.texto);
+      for (const n of frase.fontes) {
+        const fonte = d.fontes[n - 1], b = cria("button", `p. ${fonte.pagina_impressa}`, "citacao");
+        b.title = fonte.titulo; b.onclick = () => abrir(fonte, b); p.append(b); primeira ??= [fonte, b];
+      }
+      area.append(p);
+    }
+    for (const aviso of d.avisos) area.append(cria("div", aviso, "aviso"));
+    const lista = cria("details"); lista.append(cria("summary", `Ver os ${d.fontes.length} trechos consultados`));
+    for (const f of d.fontes) { const b = cria("button", `${f.numero}. ${f.titulo}, p. ${f.pagina_impressa}${f.tipo === "tabela" ? " (tabela)" : ""}`, "fonte"); b.onclick = () => abrir(f); lista.append(b); }
+    area.append(lista, cria("p", `${d.segundos} s${d.modelo ? " · " + d.modelo : ""}`, "meta"));
+    if (primeira) abrir(...primeira);
+  } catch (erro) { area.replaceChildren(cria("div", erro.message || "Algo deu errado.", "aviso")); }
+  finally { $("enviar").disabled = false; }
+};
+</script>
+</body>
+</html>

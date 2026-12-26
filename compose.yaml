@@ -1,0 +1,18 @@
+services:
+  banco:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: agro
+      POSTGRES_PASSWORD: agro # só para desenvolvimento local
+      POSTGRES_DB: agro
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - banco:/var/lib/postgresql/data
+      - ./src/agro_rag/esquema.sql:/docker-entrypoint-initdb.d/1-esquema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U agro -d agro"]
+      interval: 2s
+      retries: 20
+volumes:
+  banco:

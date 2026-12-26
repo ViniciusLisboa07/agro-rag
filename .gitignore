@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.env
+node_modules/
+dist/
+
+# Conteúdo da Embrapa: baixado localmente, nunca publicado aqui (ver docs/fontes.md)
+dados/pdfs/
+dados/provas/
+dados/zarc/
+
+# Modelo de embeddings, baixado do Hugging Face
+dados/modelos/
