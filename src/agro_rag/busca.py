@@ -13,9 +13,13 @@ from psycopg.rows import class_row
 from agro_rag import embeddings
 from agro_rag.config import config
 
+MODOS = ("textual", "vetorial", "hibrida")
+
 SQL = """
 WITH consulta AS (
-  SELECT replace(plainto_tsquery('portuguese', %(pergunta)s)::text, '&', '|')::tsquery AS q
+  SELECT replace(
+    plainto_tsquery('portuguese', normalizar(%(pergunta)s))::text, '&', '|'
+  )::tsquery AS q
 ), textual AS (
   SELECT id, row_number() OVER (ORDER BY ts_rank_cd(busca, q, 1) DESC, id) AS posicao
   FROM trechos, consulta WHERE busca @@ q ORDER BY posicao LIMIT 30
@@ -24,12 +28,16 @@ WITH consulta AS (
   FROM trechos ORDER BY posicao LIMIT 30
 ), fusao AS (
   SELECT id, sum(1.0 / (60 + posicao)) AS pontos
-  FROM (SELECT * FROM textual UNION ALL SELECT * FROM vetorial) AS listas
+  FROM (
+    SELECT * FROM textual WHERE %(modo)s <> 'vetorial'
+    UNION ALL
+    SELECT * FROM vetorial WHERE %(modo)s <> 'textual'
+  ) AS listas
   GROUP BY id ORDER BY pontos DESC, id LIMIT %(limite)s
 )
 SELECT t.id, t.documento_id, d.titulo, d.ano, t.pagina,
        CASE WHEN t.pagina > d.deslocamento THEN t.pagina - d.deslocamento ELSE t.pagina END
-         AS pagina_impressa, t.tipo, t.regioes, t.texto,
+         AS pagina_impressa, t.secao, t.tipo, t.regioes, t.texto,
        d.pagina_oficial, f.pontos::float AS pontos
 FROM fusao f JOIN trechos t USING (id) JOIN documentos d ON d.id = t.documento_id
 ORDER BY f.pontos DESC, t.id
@@ -44,6 +52,7 @@ class Resultado:
     ano: int
     pagina: int  # posição no arquivo PDF, usada no link
     pagina_impressa: int  # número que o leitor vê na página, usado na citação
+    secao: str
     tipo: str
     regioes: list[str]
     texto: str
@@ -51,12 +60,12 @@ class Resultado:
     pontos: float
 
 
-def buscar(pergunta: str, limite: int = 8) -> list[Resultado]:
+def buscar(pergunta: str, limite: int = 8, modo: str = "hibrida") -> list[Resultado]:
     vetor = embeddings.da_pergunta(pergunta)
     with psycopg.connect(config.banco_url, connect_timeout=3) as conexao:
         register_vector(conexao)
         with conexao.cursor(row_factory=class_row(Resultado)) as cursor:
-            parametros = {"pergunta": pergunta, "vetor": vetor, "limite": limite}
+            parametros = {"pergunta": pergunta, "vetor": vetor, "limite": limite, "modo": modo}
             return cursor.execute(SQL, parametros).fetchall()
 
 

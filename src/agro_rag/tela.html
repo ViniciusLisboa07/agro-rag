@@ -83,7 +83,7 @@ $("form").onsubmit = async evento => {
     for (const frase of d.frases) {
       const p = cria("p", frase.texto);
       for (const n of frase.fontes) {
-        const fonte = d.fontes[n - 1], b = cria("button", `p. ${fonte.pagina_impressa}`, "citacao");
+        const fonte = d.fontes[n - 1], b = cria("button", `p. ${fonte.pagina_impressa} (${fonte.ano})`, "citacao");
         b.title = fonte.titulo; b.onclick = () => abrir(fonte, b); p.append(b); primeira ??= [fonte, b];
       }
       area.append(p);

@@ -1,0 +1,38 @@
+name: Avaliação da busca
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - avaliacao/**
+      - dados/acervo.csv
+      - src/agro_rag/avaliacao.py
+      - src/agro_rag/busca.py
+      - src/agro_rag/embeddings.py
+      - src/agro_rag/esquema.sql
+      - src/agro_rag/ingestao.py
+      - src/agro_rag/texto.py
+      - .github/workflows/avaliacao.yml
+permissions:
+  contents: read
+concurrency:
+  group: avaliacao-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  busca:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      # Evita baixar de novo os PDFs da Embrapa e o modelo a cada execução.
+      - uses: actions/cache@v4
+        with:
+          path: |
+            dados/pdfs
+            dados/modelos
+          key: acervo-${{ hashFiles('dados/acervo.csv', 'src/agro_rag/embeddings.py') }}
+      - run: uv sync --locked
+      - run: docker compose up -d --wait
+      - run: uv run python -m agro_rag.ingestao --etapa 1
+      - run: uv run python -m agro_rag.avaliacao --erros --piso 0.85
