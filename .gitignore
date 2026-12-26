@@ -11,5 +11,8 @@ dados/pdfs/
 dados/provas/
 dados/zarc/
 
+# Perguntas feitas pelos usuários
+dados/registros/
+
 # Modelo de embeddings, baixado do Hugging Face
 dados/modelos/

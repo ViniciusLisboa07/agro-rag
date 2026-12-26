@@ -6,11 +6,11 @@ Assistente técnico de soja que responde com publicações da Embrapa, cita a p�
 
 <sub>Na imagem: <a href="https://www.infoteca.cnptia.embrapa.br/infoteca/handle/doc/1160226"><i>Tecnologias de manejo da fertilidade do solo e avaliação do estado nutricional da soja</i></a> (Embrapa Soja, Documentos 458, 2023). Fotos: Cesar de Castro e Ruan F. Firmano.</sub>
 
-> **Em construção.** A primeira versão já responde com citações. A qualidade das respostas ainda não foi medida.
+> **Em construção.** A primeira versão já responde com citações. A busca acha a página certa em 98% das 56 perguntas de reserva; a qualidade das respostas ainda não foi medida.
 
 ## Rodar
 
-Precisa de [uv](https://docs.astral.sh/uv/), Docker e `pdftotext` (pacote `poppler-utils`).
+Precisa de [uv](https://docs.astral.sh/uv/), Docker e `pdftotext` e `pdftohtml` (pacote `poppler-utils`).
 
 ```bash
 uv sync
@@ -24,7 +24,13 @@ Só são aceitos modelos gratuitos do OpenRouter. As perguntas e os trechos são
 
 Só a busca, sem modelo de linguagem: `uv run python -m agro_rag.busca "sua pergunta"`
 
+Avaliação da busca: `uv run python -m agro_rag.avaliacao --erros`
+
 Testes: `uv run pytest` e `uv run ruff check .`
+
+Se o banco foi criado antes de uma mudança no esquema, rode a ingestão com `--recriar`.
+
+Cada pergunta fica registrada em `dados/registros/`, só na sua máquina.
 
 ## Documentação
 

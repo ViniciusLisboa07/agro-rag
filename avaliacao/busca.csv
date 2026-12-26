@@ -1,0 +1,113 @@
+id,parte,estilo,pergunta,referencias,evidencia
+1,ajuste,tecnico,Qual a época de semeadura mais favorável para a soja no Sul e no Centro-Oeste?,1123928:82-83,outubro e novembro
+2,ajuste,produtor,quando plantar soja no parana?,1123928:82-83;1181921:10,semeadura
+3,reserva,tecnico,Qual a temperatura do solo ideal para a semeadura da soja?,1123928:39-40,25 ºC
+4,reserva,produtor,"ta frio ainda, posso planta soja?",1123928:39-40;1123928:83,temperatura
+5,ajuste,tecnico,Quais são os períodos críticos de falta de água para a soja?,1123928:42-45,germinação-emergência
+6,ajuste,produtor,quanto de chuva a soja precisa no ciclo todo,1123928:42-46,mm
+7,reserva,tecnico,Quais são os estádios vegetativos da soja?,1123928:33-34,Cotilédone
+8,reserva,produtor,oq é R5 na soja,1123928:35-37,R5
+9,ajuste,tecnico,Qual a diferença entre crescimento determinado e indeterminado?,1123928:37-38,indeterminado
+10,ajuste,produtor,pq a soja fica com haste verde e nao seca,1123928:49-51;1123928:253-254,haste verde
+11,reserva,tecnico,Como o fotoperíodo influencia o florescimento da soja?,1123928:40-41,fotoper
+12,ajuste,tecnico,Quais são os requisitos para implantar o plantio direto?,1123928:57-61,SPD
+13,reserva,produtor,quantos dias antes de planta tem q dessecar a braquiaria,1123928:66,dessecação
+14,reserva,tecnico,Como diagnosticar a compactação do solo?,1123928:69-72,compactação
+15,ajuste,produtor,como saber se minha terra ta compactada,1123928:69-72,compactação
+16,ajuste,tecnico,Como corrigir o solo compactado no plantio direto?,1123928:72-74,compacta
+17,reserva,produtor,vale a pena passar escarificador?,1123928:72-78,escarifica
+18,reserva,tecnico,Qual a umidade adequada do solo para o preparo convencional?,1123928:75-76,úmido
+19,ajuste,tecnico,Qual a profundidade de semeadura da soja?,1123928:88-90,profundidade
+20,ajuste,produtor,qual fundura eu planto a semente de soja,1123928:88-90,profundidade
+21,reserva,tecnico,Qual a velocidade recomendada para a semeadora?,1123928:73;1123928:88-90,km/h
+22,ajuste,tecnico,Qual a densidade de plantas por hectare indicada para a soja?,1123928:84-88,densidade
+23,reserva,produtor,quantas planta por metro na soja,1123928:84-88,plantas
+24,reserva,tecnico,A redução do espaçamento entre fileiras aumenta a produtividade?,1123928:85-88,espaçamento
+25,ajuste,produtor,plantio cruzado da resultado?,1123928:87-88,Cruzada
+26,ajuste,tecnico,Quais os benefícios da rotação de culturas para o solo?,1123928:95-98,solo
+27,reserva,produtor,so soja e milho safrinha todo ano faz mal pra terra?,1123928:93-100,sucessão
+28,reserva,tecnico,Quais espécies cultivar na entressafra na região subtropical?,1123928:103-107,subtropical
+29,ajuste,tecnico,Como implantar o consórcio de milho com braquiária?,1123928:114-117,braquiária
+30,ajuste,produtor,da pra plantar capim junto com milho safrinha?,1123928:107-117,braquiária
+31,reserva,tecnico,Como evitar a compactação do solo pelo pisoteio do gado?,1123928:127-130,pisoteio
+32,reserva,produtor,boi na area de soja compacta o solo?,1123928:127-130,pisoteio
+33,ajuste,tecnico,Como fazer a amostragem de solo para análise?,1123928:134-135;1160226:11-12,amostra
+34,ajuste,produtor,como tirar amostra de terra pra analise,1123928:134-135;1160226:11-12,amostra
+35,reserva,tecnico,Como calcular a necessidade de calagem pela saturação por bases?,1123928:136-139;1160226:13-16,bases
+36,reserva,produtor,como calcula quanto calcario botar,1123928:136-146;1160226:13-20,calcário
+37,ajuste,tecnico,Qual a quantidade de calcário pelo índice SMP?,1123928:144;1160226:18-19,SMP
+38,reserva,tecnico,Quando o gesso agrícola é recomendado?,1123928:140-141;1160226:21-23,gess
+39,ajuste,produtor,gesso serve pra que na lavoura,1123928:140-141;1160226:21-23,gess
+40,ajuste,tecnico,O que é PRNT do calcário?,1123928:140;1160226:20-21,PRNT
+41,reserva,tecnico,Qual a quantidade de nutrientes exportada pelos grãos de soja?,1123928:146-147;1160226:23-24,xportad
+42,ajuste,tecnico,Como coletar folhas de soja para análise foliar?,1123928:147-150;1160226:24-29,trifólio
+43,reserva,produtor,qual folha eu tiro pra mandar pro laboratorio,1123928:147-150;1160226:24-29,trifólio
+44,reserva,tecnico,Quais os teores foliares adequados para Mato Grosso do Sul e Mato Grosso?,1123928:150;1160226:28-29,Kurihara
+45,ajuste,tecnico,É preciso aplicar adubo nitrogenado na soja?,1123928:151;1123928:193;1160226:31,itrogê
+46,ajuste,produtor,precisa jogar ureia na soja?,1123928:151;1123928:193;1160226:31,itrogê
+47,reserva,tecnico,Como fazer a adubação fosfatada corretiva no Cerrado?,1123928:152-156;1160226:33-37,corretiva
+48,ajuste,tecnico,Qual a adubação potássica recomendada em Mato Grosso?,1123928:160-161;1160226:41-42,K2O
+49,reserva,tecnico,Quais as doses de fósforo e potássio para a soja no Paraná?,1123928:163-165;1160226:44-46,Paraná
+50,reserva,produtor,adubo potassico pode ser a lanço no parana,1123928:163-166;1160226:44-47,lanço
+51,ajuste,tecnico,Qual a recomendação de adubação da soja em São Paulo?,1123928:162-163;1160226:43-44,São Paulo
+52,reserva,tecnico,Qual a recomendação de adubação da soja em Minas Gerais?,1123928:161-162;1160226:42-43,Minas Gerais
+53,ajuste,produtor,falta de potassio na soja como aparece,1160226:49-53,otássio
+54,ajuste,tecnico,Quais são os sintomas de deficiência de fósforo na soja?,1160226:49-53,ósforo
+55,reserva,tecnico,Quais os sintomas de deficiência de magnésio?,1160226:53-54,agnésio
+56,ajuste,tecnico,Qual a dose de enxofre para a soja no Cerrado?,1123928:167-170;1160226:54-59,enxofre
+57,reserva,tecnico,Como corrigir a deficiência de boro?,1123928:171-176;1160226:59-64,oro
+58,reserva,produtor,boro demais queima a soja?,1160226:63-65,tox
+59,ajuste,tecnico,Para que servem o cobalto e o molibdênio na soja?,1123928:176-177;1123928:190-191;1160226:65-66,olibdênio
+60,reserva,tecnico,O que é o balanço da adubação AFERE?,1123928:177-179;1160226:67-68,AFERE
+61,ajuste,tecnico,Quais cuidados tomar ao comprar inoculante?,1123928:186-187,inoculante
+62,ajuste,produtor,como passar inoculante na semente,1123928:187-188,inoculante
+63,reserva,produtor,pode misturar veneno de semente com inoculante?,1123928:189-190,inoculante
+64,reserva,tecnico,Quando fazer a reinoculação em áreas já cultivadas com soja?,1123928:191,já cultivadas
+65,ajuste,tecnico,Qual o ganho de rendimento com a coinoculação com Azospirillum?,1123928:192,Azospirillum
+66,ajuste,produtor,a raiz da soja nao deu nodulo o que faço,1123928:192-193,nodula
+67,reserva,tecnico,Quais são as principais pragas da soja?,1123928:197-200,pragas
+68,ajuste,tecnico,Como fazer a amostragem de pragas com pano de batida?,1123928:201-203,pano
+69,reserva,produtor,como bate pano pra contar lagarta,1123928:201-203,pano
+70,reserva,tecnico,Qual o nível de ação para lagartas na soja?,1123928:205-208,desfolha
+71,ajuste,produtor,com quantos percevejo tem que entra controlando,1123928:205-207,ercevejo
+72,ajuste,tecnico,Como monitorar mosca-branca na lavoura?,1123928:203,mosca-branca
+73,reserva,produtor,mosca branca na soja como ver se tem muita,1123928:203,mosca-branca
+74,reserva,tecnico,A soja Bt controla quais pragas?,1123928:208-210,Bt
+75,ajuste,tecnico,Por que a lagarta-falsa-medideira é difícil de controlar?,1123928:211,medideira
+76,ajuste,produtor,por o sal junto ajuda no percevejo?,1123928:214,sal
+77,reserva,tecnico,Como manejar corós na soja?,1123928:216-219,coró
+78,ajuste,tecnico,Como amostrar o tamanduá-da-soja no solo?,1123928:219-221,larva
+79,reserva,tecnico,Quais os resultados do manejo integrado de pragas em propriedades?,1123928:221-223,MIP
+80,ajuste,tecnico,Quais os sintomas da ferrugem-asiática?,1123928:232-233,errugem
+81,reserva,produtor,como reconhecer ferrugem na folha da soja,1123928:232-233,errugem
+82,reserva,tecnico,O que é o vazio sanitário?,1123928:233,vazio sanitário
+83,ajuste,tecnico,Quais os sintomas da antracnose?,1123928:228-229,ntracnose
+84,ajuste,produtor,folha com mancha redonda igual alvo,1123928:234-235,alvo
+85,reserva,tecnico,Como controlar o mofo-branco?,1123928:238-239,Mofo-branco|escleródios
+86,reserva,produtor,mofo branco na soja o que fazer,1123928:238-239,Mofo-branco|escleródios
+87,ajuste,tecnico,Quais os sintomas do oídio?,1123928:239,Oídio
+88,reserva,tecnico,Em que condições ocorre a mela da soja?,1123928:236-237,Mela|solani
+89,ajuste,tecnico,Como manejar a podridão radicular de Phytophthora?,1123928:241-243,Phytophthora
+90,reserva,tecnico,Como manejar o nematoide de cisto?,1123928:247-249,cisto
+91,ajuste,produtor,soja amarelando em reboleira pode ser nematoide?,1123928:247-253,ematoide
+92,ajuste,tecnico,Quais os sintomas do nematoide das lesões radiculares?,1123928:251-252,brachyurus
+93,reserva,tecnico,Como controlar buva resistente ao glifosato?,1123928:272-274,uva
+94,reserva,produtor,buva nao morre mais com glifosato e agora,1123928:269-274,uva
+95,ajuste,tecnico,Quanto o capim-amargoso reduz a produtividade da soja?,1123928:271-272,amargoso
+96,reserva,tecnico,Qual a perda causada pelo milho voluntário na soja?,1123928:275-276,voluntário
+97,ajuste,produtor,milho tiguera no meio da soja atrapalha muito?,1123928:275-276,voluntário
+98,ajuste,tecnico,Quando fazer a dessecação em pré-colheita da soja?,1123928:276-277;1123928:294-295,pré-colheita
+99,reserva,tecnico,Quais condições de clima são adequadas para pulverizar?,1123928:285-288,umidade
+100,reserva,produtor,ate quantos graus posso pulverizar,1123928:285-288,30 ºC
+101,ajuste,tecnico,Como reduzir a deriva na pulverização?,1123928:288-289,deriva
+102,ajuste,produtor,veneno ta indo pro vizinho com o vento como evitar,1123928:288-289,deriva
+103,reserva,tecnico,Qual o tamanho de gota adequado para a pulverização?,1123928:283-285,gota
+104,ajuste,tecnico,Qual a umidade para armazenar sementes de soja?,1123928:304-306,13%
+105,reserva,tecnico,Como avaliar as perdas na colheita da soja?,1123928:320-322,copo
+106,reserva,produtor,quanto de soja posso perder na colheita,1123928:320-322,perda
+107,ajuste,tecnico,Qual a rotação ideal do molinete da colhedora?,1123928:318-319,molinete
+108,ajuste,produtor,com quantos % de umidade guardar a soja no silo,1123928:323-325,13%
+109,reserva,tecnico,Qual a temperatura máxima na secagem de grãos?,1123928:323-324,60
+110,reserva,produtor,caruncho no silo de soja como tratar,1123928:325-333,praga
+111,ajuste,tecnico,Quantas aplicações de fungicida foram feitas nas URTs e nas UNAs?,1181921:9-13,URTs
+112,reserva,tecnico,Qual o custo do controle de doenças com o MID-Soja?,1181921:14-15,custo
